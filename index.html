@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video Player with VAST Ad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Video.js CSS -->
+<link href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  background: #0f0f0f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.video-container {
+  width: 90%;
+  max-width: 900px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="video-container">
+  <video
+    id="my-video"
+    class="video-js vjs-big-play-centered"
+    controls
+    preload="auto"
+    width="100%"
+    height="auto"
+    data-setup='{}'>
+    
+    <source src="video.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Video.js -->
+<script src="https://vjs.zencdn.net/8.6.1/video.min.js"></script>
+
+<!-- Google IMA SDK -->
+<script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+
+<!-- Video.js IMA Plugin -->
+<script src="https://cdn.jsdelivr.net/npm/videojs-ima@1.11.0/dist/videojs.ima.min.js"></script>
+
+<script>
+var player = videojs('my-video');
+
+player.ima({
+  adTagUrl: 'https://strong-training.com/d.mJFjzNdPGzNOvdZCG-Ub/cenmy9EugZxUMllk/P/THY/3DMDzxgp2YMDz-UwtFNrjacjzIOyDSYjzbN_gB',
+  debug: true
+});
+
+// Required to start ads on user interaction (browser policy)
+player.ready(function () {
+  player.one('play', function () {
+    player.ima.initializeAdDisplayContainer();
+  });
+});
+</script>
+
+</body>
+</html>
